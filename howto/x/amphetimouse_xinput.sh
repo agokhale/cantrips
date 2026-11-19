@@ -25,8 +25,9 @@ $xsetprp "$xdev" "libinput Accel Custom Motion Points" 0.0 0.1 0.3 1.3 6
 
 
 # curve 
-$xsetprp "$xdev" "libinput Accel Custom Scroll Step" 0.1
-$xsetprp "$xdev" "libinput Accel Custom Scroll Points" 0.0 0.1 0.3 1.3 6
+#$xsetprp "$xdev" "libinput Accel Custom Scroll Step" 0.1
+$xsetprp "$xdev" "libinput Accel Custom Scroll Step" 0.5
+$xsetprp "$xdev" "libinput Accel Custom Scroll Points" 0.0 0.2 0.6 1.5 6
 
 echo speed!
 xinput list-props "$xdev" 
