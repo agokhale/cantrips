@@ -9,3 +9,5 @@ fmtstr=" \n----\n %b   file size \n %c   comment  \n%d   directory %e  \n filena
     %Y   page vertical offset (y) \n %@   trim bounding box \n %#   signature \n   "
 
 gm identify -format "${fmtstr}" $1
+gm identify -format '%[EXIF:*]' $1
+
