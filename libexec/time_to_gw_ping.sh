@@ -6,7 +6,10 @@
 #netstat -rn --libxo json | jq '.[]."route-information".["route-table"].["rt-family"].[].[] '
 #so get the default route the lousy way 
 
-gw_ip=`netstat -rn | grep default | cut -w -f2`
+gw_ip=`netstat -rn --libxo=json | \
+	jq -r \
+	'.statistics."route-information"."route-table"."rt-family"[]."rt-entry"[] | select(.destination == "default") | .gateway'`
+#gw_ip=`netstat -rn | grep default | cut -w -f2`
 
 #PING gw (192.168.1.1): 56 data bytes
 #64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=1.613 ms
