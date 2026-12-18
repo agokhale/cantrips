@@ -15,7 +15,7 @@ gw_ip=`netstat -rn --libxo=json | \
 #64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=1.613 ms
 #                                             f7^^^ =  f2=^^^^
 
-t_sec=` ping -c 1 $gw_ip | grep time | cut -w -f7 | cut -d= -f2 `
+t_sec=` timeout 1.1  ping -c 1 $gw_ip | grep time | cut -w -f7 | cut -d= -f2 `
 
 echo $t_sec 
 
